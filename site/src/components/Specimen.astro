@@ -1,0 +1,225 @@
+---
+import type { Content } from "../i18n/content";
+
+interface Props {
+  spec: Content["specimen"];
+}
+
+const { spec } = Astro.props;
+const idW = "spec-w";
+const idH = "spec-h";
+
+const sideItems = [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "sep",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+];
+---
+
+<figure class="specimen" data-specimen data-auto="on" data-unit={spec.unit}>
+  <div class="stage" data-stage aria-hidden="true">
+    <div class="spec" data-spec>
+      <div class="win">
+        <div class="win-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="win-title">{spec.windowTitle}</span>
+          <span class="win-tools"><i></i><i></i></span>
+        </div>
+        <div class="win-main">
+          <div class="win-side">
+            {
+              sideItems.map((item) =>
+                item === "sep" ? (
+                  <span class="side-sep" />
+                ) : (
+                  <span class="side-item">
+                    <i class="ico" />
+                    <i class="lbl" />
+                  </span>
+                ),
+              )
+            }
+          </div>
+          <div class="win-grid">
+            {
+              Array.from({ length: 25 }).map(() => (
+                <span class="tile">
+                  <i class="tile-ico" />
+                  <i class="tile-line" />
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <div class="win-foot">
+          <i class="note" />
+          <i class="count" />
+        </div>
+      </div>
+
+      <div class="dim dim--w">
+        <span class="dim-label" data-w-label>1000 {spec.unit}</span>
+      </div>
+      <div class="dim dim--h">
+        <span class="dim-label" data-h-label>700 {spec.unit}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="fields">
+      <div class="field">
+        <label class="field-label" for={idW}>{spec.widthLabel}</label>
+        <span class="input-wrap">
+          <input
+            id={idW}
+            data-w
+            type="number"
+            inputmode="numeric"
+            min="400"
+            max="1600"
+            step="10"
+            value="1000"
+          />
+          <span class="unit mono">{spec.unit}</span>
+        </span>
+      </div>
+      <div class="field">
+        <label class="field-label" for={idH}>{spec.heightLabel}</label>
+        <span class="input-wrap">
+          <input
+            id={idH}
+            data-h
+            type="number"
+            inputmode="numeric"
+            min="400"
+            max="1600"
+            step="10"
+            value="700"
+          />
+          <span class="unit mono">{spec.unit}</span>
+        </span>
+      </div>
+    </div>
+
+    <button class="link-reset" type="button" data-reset>{spec.reset}</button>
+
+    <label class="switch-row">
+      <span class="switch-text">
+        <strong id="auto-label">{spec.autoLabel}</strong>
+        <small id="auto-hint">{spec.autoHint}</small>
+      </span>
+      <input
+        type="checkbox"
+        data-auto-input
+        checked
+        aria-labelledby="auto-label"
+        aria-describedby="auto-hint"
+      />
+      <span class="switch"></span>
+    </label>
+
+    <p class="specimen-note">
+      <span class="dot"></span>
+      <span class="note-on">{spec.onNote}</span>
+      <span class="note-off">{spec.offNote}</span>
+    </p>
+  </div>
+
+  <figcaption class="fig-cap">{spec.caption}</figcaption>
+</figure>
+
+<script>
+  const MIN = 400;
+  const MAX = 1600;
+  const DEFAULT_W = 1000;
+  const DEFAULT_H = 700;
+
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+  document.querySelectorAll<HTMLElement>("[data-specimen]").forEach((root) => {
+    const stage = root.querySelector<HTMLElement>("[data-stage]");
+    const spec = root.querySelector<HTMLElement>("[data-spec]");
+    const wIn = root.querySelector<HTMLInputElement>("[data-w]");
+    const hIn = root.querySelector<HTMLInputElement>("[data-h]");
+    const wLbl = root.querySelector<HTMLElement>("[data-w-label]");
+    const hLbl = root.querySelector<HTMLElement>("[data-h-label]");
+    const auto = root.querySelector<HTMLInputElement>("[data-auto-input]");
+    const reset = root.querySelector<HTMLButtonElement>("[data-reset]");
+    const unit = root.dataset.unit ?? "pt";
+
+    if (!stage || !spec || !wIn || !hIn || !wLbl || !hLbl || !auto) return;
+
+    const read = (input: HTMLInputElement, fallback: number) => {
+      const raw = Number.parseFloat(input.value);
+      return Number.isFinite(raw) ? clamp(Math.round(raw), MIN, MAX) : fallback;
+    };
+
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      const styles = getComputedStyle(stage);
+      const padRight = Number.parseFloat(styles.paddingRight) || 0;
+      const padBottom = Number.parseFloat(styles.paddingBottom) || 0;
+      const availW = Math.max(80, stage.clientWidth - padRight);
+      const availH = Math.max(60, stage.clientHeight - padBottom);
+
+      const w = read(wIn, DEFAULT_W);
+      const h = read(hIn, DEFAULT_H);
+      const scale = Math.min(availW / w, availH / h);
+
+      spec.style.width = `${Math.round(w * scale)}px`;
+      spec.style.height = `${Math.round(h * scale)}px`;
+      /* One em unit inside the mockup tracks the scale, so the window's
+         contents stay proportional to the size being demonstrated. */
+      spec.style.fontSize = `${(scale * 15).toFixed(2)}px`;
+
+      wLbl.textContent = `${w} ${unit}`;
+      hLbl.textContent = `${h} ${unit}`;
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(render);
+    };
+
+    const normalize = (input: HTMLInputElement, fallback: number) => {
+      input.value = String(read(input, fallback));
+    };
+
+    wIn.addEventListener("input", schedule);
+    hIn.addEventListener("input", schedule);
+    wIn.addEventListener("blur", () => {
+      normalize(wIn, DEFAULT_W);
+      schedule();
+    });
+    hIn.addEventListener("blur", () => {
+      normalize(hIn, DEFAULT_H);
+      schedule();
+    });
+
+    reset?.addEventListener("click", () => {
+      wIn.value = String(DEFAULT_W);
+      hIn.value = String(DEFAULT_H);
+      schedule();
+    });
+
+    auto.addEventListener("change", () => {
+      root.dataset.auto = auto.checked ? "on" : "off";
+    });
+
+    new ResizeObserver(schedule).observe(stage);
+
+    root.classList.add("no-anim");
+    render();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.remove("no-anim"));
+    });
+  });
+</script>

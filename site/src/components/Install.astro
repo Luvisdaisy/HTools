@@ -1,0 +1,36 @@
+---
+import { LINKS, type Content } from "../i18n/content";
+
+interface Props {
+  data: Content["install"];
+}
+
+const { data } = Astro.props;
+---
+
+<section class="install-band" id="install">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">{data.kicker}</p>
+      <h2 class="h2">{data.title}</h2>
+    </div>
+
+    <ol class="steps">
+      {
+        data.steps.map((step) => (
+          <li class="step reveal">
+            <span class="step-idx">{step.index}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="install-foot reveal">
+      <p class="install-after">{data.after}</p>
+      <p class="install-note">{data.note}</p>
+      <a class="text-link" href={LINKS.install} rel="noopener">{data.linkLabel} ↗</a>
+    </div>
+  </div>
+</section>

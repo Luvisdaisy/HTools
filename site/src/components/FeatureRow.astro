@@ -1,0 +1,45 @@
+---
+import type { Content } from "../i18n/content";
+
+interface Props {
+  row: Content["finder"];
+  anchor?: string;
+  flip?: boolean;
+}
+
+const { row, anchor, flip = false } = Astro.props;
+
+const DIMS: Record<string, [number, number]> = {
+  "/images/finder.png": [800, 392],
+  "/images/general.png": [800, 312],
+  "/images/permissions.png": [800, 696],
+  "/images/keyboard.png": [800, 608],
+  "/images/keyboard-dark.png": [800, 608],
+  "/images/general-dark.png": [800, 312],
+};
+
+const [width, height] = DIMS[row.figure.src] ?? [800, 500];
+---
+
+<article class:list={["row", flip && "row--flip"]} id={anchor}>
+  <div class="row-text reveal">
+    <p class="kicker">{row.kicker}</p>
+    <h2 class="row-title">{row.title}</h2>
+    <p class="row-body">{row.body}</p>
+    <p class="row-spec">{row.spec}</p>
+  </div>
+
+  <figure class="row-fig reveal">
+    <div class="frame">
+      <img
+        src={row.figure.src}
+        alt={row.figure.alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="fig-cap">{row.figure.caption}</figcaption>
+  </figure>
+</article>

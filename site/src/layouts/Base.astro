@@ -1,0 +1,125 @@
+---
+import { content, paths, OG_IMAGE, LINKS, type Locale } from "../i18n/content";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const path = paths[locale].home;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL(OG_IMAGE, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "HTools",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS 13 or later",
+  softwareVersion: "0.3.0",
+  license: "https://opensource.org/license/mit",
+  inLanguage: c.lang,
+  url: canonical.href,
+  downloadUrl: LINKS.dmg,
+  codeRepository: LINKS.repo,
+  description: c.meta.description,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
+};
+---
+
+<!doctype html>
+<html lang={c.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.meta.title}</title>
+    <meta name="description" content={c.meta.description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="zh-Hans" href={new URL(paths.zh.home, Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en.home, Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.zh.home, Astro.site).href} />
+
+    <meta name="theme-color" content="#F7F7F5" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/app-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HTools" />
+    <meta property="og:title" content={c.meta.title} />
+    <meta property="og:description" content={c.meta.description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:alt" content="HTools app icon" />
+    <meta property="og:locale" content={c.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={locale === "zh" ? "en_US" : "zh_CN"} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={c.meta.title} />
+    <meta name="twitter:description" content={c.meta.description} />
+    <meta name="twitter:image" content={ogImage.href} />
+
+    <link
+      rel="preload"
+      href="/fonts/plex-sans-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plex-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{c.nav.skip}</a>
+    <slot />
+    <script>
+      const root = document.documentElement;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => root.classList.add("is-loaded"));
+      });
+
+      const targets = document.querySelectorAll(".reveal");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Anchoring to a sticky header only scrolls part of the way, and a
+         repeated "#top" hash is a no-op. Drive the scroll directly. */
+      document.querySelectorAll("[data-to-top]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, left: 0, behavior: reduced ? "auto" : "smooth" });
+          if (window.location.hash) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        });
+      });
+
+      if (reduced || !("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("in"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

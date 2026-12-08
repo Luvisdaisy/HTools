@@ -1,6 +1,6 @@
 # HTools
 
-A native macOS menu bar utility for new Finder window sizes and optional built-in keyboard control. HTools succeeds Finder Fixer.
+A native macOS menu bar utility for new Finder window sizes and optional built-in keyboard control.
 
 [Download v0.3.0](https://github.com/Luvisdaisy/HTools/releases/tag/v0.3.0) · [简体中文](README.md) · [Installation](INSTALL.md)
 
@@ -42,6 +42,21 @@ cd HTools
 ./scripts/package-dmg.sh
 ```
 
-Open `HTools.xcodeproj`; regenerate it with `python3 scripts/create-project.py` after adding source files. Test hosts do not start Finder control, install a helper or seize keyboards. See [architecture](docs/design.md), [verification](docs/manual-testing.md), [contributing](CONTRIBUTING.md), [release process](RELEASING.md), [privacy](PRIVACY.md) and [security](SECURITY.md).
+Open `HTools.xcodeproj`; regenerate it with `python3 scripts/create-project.py` after adding source files. Test hosts do not start Finder control, install a helper or seize keyboards.
 
-The repository URL and historical releases keep their existing addresses. Licensed under [MIT](LICENSE). Finder and macOS are Apple trademarks. This project is not affiliated with Apple.
+## Website
+
+The landing page lives in `site/` — Astro, deployed on Vercel, Chinese at `/` and English at `/en/`. All copy is in `site/src/i18n/content.ts`.
+
+```sh
+cd site
+npm install
+npm run dev      # http://localhost:4321
+npm run build
+```
+
+Set the Vercel project's Root Directory to `site`; the framework and build command are detected. Set `SITE_URL` too if you attach a custom domain. See [site/README.md](site/README.md).
+
+See [architecture](docs/design.md), [verification](docs/manual-testing.md), [contributing](CONTRIBUTING.md), [release process](RELEASING.md), [privacy](PRIVACY.md) and [security](SECURITY.md).
+
+Licensed under [MIT](LICENSE). Finder and macOS are Apple trademarks. This project is not affiliated with Apple.

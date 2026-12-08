@@ -6,7 +6,7 @@
 
 [下载 v0.3.0](https://github.com/Luvisdaisy/HTools/releases/tag/v0.3.0) · [English](README.en.md) · [安装与更新](INSTALL.md) · [使用指南](docs/usage.md)
 
-HTools 是原 Finder Fixer 的新版本，一个原生 macOS 菜单栏工具，无账号、联网服务和第三方运行依赖。
+HTools 是一个原生 macOS 菜单栏工具，无账号、联网服务和第三方运行依赖。
 
 ## 功能
 
@@ -61,6 +61,19 @@ open build/Build/Products/Release/HTools.app
 
 打开 `HTools.xcodeproj` 即可开发。新增 Swift 文件后运行 `python3 scripts/create-project.py`。
 
+## 网站
+
+落地页位于 `site/`，使用 Astro 构建、Vercel 托管，中英文各一页（`/` 与 `/en/`）。文案集中在 `site/src/i18n/content.ts`。
+
+```sh
+cd site
+npm install
+npm run dev      # http://localhost:4321
+npm run build
+```
+
+在 Vercel 导入仓库后把 Root Directory 设为 `site`，框架与构建命令会自动识别；自定义域名请同时设置 `SITE_URL`。详见 [site/README.md](site/README.md)。
+
 [架构](docs/design.md) · [界面设计](docs/ui-design.md) · [贡献指南](CONTRIBUTING.md) · [发布流程](RELEASING.md) · [更新记录](CHANGELOG.md)
 
-GitHub 仓库地址保留原 URL，旧发布历史保留；当前应用、工程与产品均名为 HTools。采用 [MIT](LICENSE) 许可证。Finder 和 macOS 为 Apple 商标，本项目与 Apple 无隶属或背书关系。
+采用 [MIT](LICENSE) 许可证。Finder 和 macOS 为 Apple 商标，本项目与 Apple 无隶属或背书关系。

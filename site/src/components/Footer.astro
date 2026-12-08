@@ -1,0 +1,34 @@
+---
+import Mark from "./Mark.astro";
+import { content, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-lockup">
+          <Mark size={30} />
+          <strong>HTools</strong>
+        </div>
+        <p class="foot-tagline">{c.footer.tagline}</p>
+      </div>
+
+      <nav class="foot-links" aria-label={c.nav.footerLabel}>
+        {c.footer.links.map((link) => <a href={link.href} rel="noopener">{link.label}</a>)}
+      </nav>
+    </div>
+
+    <div class="foot-legal">
+      <p>{c.footer.legal}</p>
+      <a class="to-top" href="#top" data-to-top>{c.footer.backToTop} ↑</a>
+    </div>
+  </div>
+</footer>

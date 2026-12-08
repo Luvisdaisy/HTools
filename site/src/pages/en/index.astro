@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Hero from "../../components/Hero.astro";
+import FeatureRow from "../../components/FeatureRow.astro";
+import KeyboardBand from "../../components/KeyboardBand.astro";
+import Privacy from "../../components/Privacy.astro";
+import Install from "../../components/Install.astro";
+import Wish from "../../components/Wish.astro";
+import Footer from "../../components/Footer.astro";
+import { content } from "../../i18n/content";
+
+const c = content.en;
+---
+
+<Base locale="en">
+  <Header locale="en" />
+
+  <main id="main">
+    <Hero locale="en" />
+
+    <section class="rows" aria-label="Features">
+      <div class="wrap">
+        <FeatureRow row={c.finder} anchor="finder" />
+      </div>
+    </section>
+
+    <KeyboardBand data={c.keyboard} />
+
+    <section class="rows rows--after" aria-label="Settings">
+      <div class="wrap">
+        <FeatureRow row={c.login} flip />
+        <FeatureRow row={c.permissions} />
+      </div>
+    </section>
+
+    <Privacy data={c.privacy} />
+    <Install data={c.install} />
+    <Wish data={c.wish} />
+  </main>
+
+  <Footer locale="en" />
+</Base>

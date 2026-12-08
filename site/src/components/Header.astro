@@ -1,0 +1,33 @@
+---
+import Mark from "./Mark.astro";
+import { content, paths, LINKS, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href={paths[locale].home}>
+      <Mark size={26} />
+      <span class="brand-name">{c.nav.brand}</span>
+    </a>
+
+    <div class="bar-nav">
+      <nav class="bar-links" aria-label={c.nav.sectionLabel}>
+        {c.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+
+      <div class="lang" role="group" aria-label={c.nav.switchLabel}>
+        <a href={paths[locale].home} aria-current="page" hreflang={c.lang}>{c.nav.currentLabel}</a>
+        <a href={paths[locale].other} hreflang={c.nav.otherLang}>{c.nav.otherLabel}</a>
+      </div>
+
+      <a class="btn btn--solid btn--sm" href={LINKS.dmg}>{c.nav.download}</a>
+    </div>
+  </div>
+</header>

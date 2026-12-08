@@ -1,0 +1,39 @@
+---
+import type { Content } from "../i18n/content";
+
+interface Props {
+  data: Content["keyboard"];
+}
+
+const { data } = Astro.props;
+---
+
+<section class="band" id="keyboard">
+  <div class="wrap keyband">
+    <div class="keyband-copy reveal">
+      <p class="kicker">{data.kicker}</p>
+      <h2 class="h2">{data.title}</h2>
+      <p class="prose">{data.body}</p>
+
+      <ul class="keyband-facts">
+        {data.facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+
+      <p class="keyband-fine">{data.fineprint}</p>
+    </div>
+
+    <figure class="row-fig reveal">
+      <div class="frame">
+        <img
+          src={data.figure.src}
+          alt={data.figure.alt}
+          width="800"
+          height="608"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="fig-cap">{data.figure.caption}</figcaption>
+    </figure>
+  </div>
+</section>

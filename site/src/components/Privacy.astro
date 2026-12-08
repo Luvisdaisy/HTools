@@ -1,0 +1,30 @@
+---
+import type { Content } from "../i18n/content";
+
+interface Props {
+  data: Content["privacy"];
+}
+
+const { data } = Astro.props;
+---
+
+<section class="ledger-band" id="data">
+  <div class="wrap ledger-grid">
+    <div class="reveal">
+      <p class="kicker">{data.kicker}</p>
+      <h2 class="h2">{data.title}</h2>
+      <p class="prose">{data.body}</p>
+    </div>
+
+    <dl class="ledger reveal">
+      {
+        data.rows.map((row) => (
+          <div class="ledger-row">
+            <dt class="ledger-label">{row.label}</dt>
+            <dd class="ledger-value">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

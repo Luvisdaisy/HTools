@@ -11,6 +11,7 @@ dist/
 # Local tools, planning records and raw desktop/build evidence
 .codex/
 .agents/
+.workbuddy/
 openspec/
 output/
 docs/evidence/

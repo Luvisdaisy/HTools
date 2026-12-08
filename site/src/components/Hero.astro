@@ -1,0 +1,48 @@
+---
+import Specimen from "./Specimen.astro";
+import { content, LINKS, type Locale } from "../i18n/content";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const h = c.hero;
+---
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker reveal">{h.kicker}</p>
+
+      <h1 class="hero-title">
+        {
+          h.lines.map((line) => (
+            <span class={line.mark ? "mark" : undefined}>{line.text}</span>
+          ))
+        }
+      </h1>
+
+      <p class="hero-lede reveal">{h.lede}</p>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn--solid" href={LINKS.dmg}>{h.primary}</a>
+        <a class="hero-src" href={LINKS.repo} rel="noopener">
+          {h.secondary}
+          <span class="ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="hero-fine reveal">{h.fineprint}</p>
+
+      <ul class="chips reveal">
+        {h.chips.map((chip) => <li>{chip}</li>)}
+      </ul>
+    </div>
+
+    <div class="reveal">
+      <Specimen spec={c.specimen} />
+    </div>
+  </div>
+</section>
