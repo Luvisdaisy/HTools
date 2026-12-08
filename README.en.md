@@ -55,7 +55,7 @@ npm run dev      # http://localhost:4321
 npm run build
 ```
 
-Set the Vercel project's Root Directory to `site`; the framework and build command are detected. Set `SITE_URL` too if you attach a custom domain. See [site/README.md](site/README.md).
+Deployed at <https://htools.haotiantzz.me>; pushes to `main` rebuild automatically (the Vercel project's root directory is `site`). See [site/README.md](site/README.md).
 
 See [architecture](docs/design.md), [verification](docs/manual-testing.md), [contributing](CONTRIBUTING.md), [release process](RELEASING.md), [privacy](PRIVACY.md) and [security](SECURITY.md).
 

@@ -59,11 +59,13 @@ presented as a screenshot is the one claim this page should never make.
 
 ## Deploying to Vercel
 
-1. Import `Luvisdaisy/HTools` at [vercel.com/new](https://vercel.com/new).
-2. Set **Root Directory** to `site`. Framework preset (Astro), build command
-   (`npm run build`) and output directory (`dist`) are detected from
-   `vercel.json`; leave them as they are.
-3. Deploy. Every later push to `main` that touches `site/` redeploys.
+The project is `htools` under `haotians-projects-6801395a`, connected to
+`Luvisdaisy/HTools` with **Root Directory** set to `site`. Push to `main` and the
+site rebuilds; framework, build command and output directory come from
+`vercel.json`.
+
+- Production: <https://htools.haotiantzz.me>
+- Fallback: <https://htools-phi.vercel.app>
 
 The canonical origin resolves automatically:
 
@@ -72,9 +74,18 @@ The canonical origin resolves automatically:
 process.env.SITE_URL ?? VERCEL_PROJECT_PRODUCTION_URL ?? "http://localhost:4321"
 ```
 
-Set `SITE_URL` in the Vercel project if you attach a custom domain, so canonical
-links, `hreflang` and `sitemap-index.xml` point at it. Add that domain in Vercel
-first; the page has no other environment dependencies.
+`SITE_URL=https://htools.haotiantzz.me` is set for production so canonical links,
+`hreflang` and `sitemap-index.xml` point at the custom domain. The subdomain is a
+CNAME to Vercel at the registrar; Vercel issues and renews the certificate.
+
+Manual deploy from a clean checkout (rarely needed, pushes already deploy):
+
+```sh
+vercel --prod
+```
+
+Run it from the repository root — the project's Root Directory is `site`, so a
+deploy started inside `site/` would look for `site/site`.
 
 ## Assets
 

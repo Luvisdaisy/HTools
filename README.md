@@ -72,7 +72,7 @@ npm run dev      # http://localhost:4321
 npm run build
 ```
 
-在 Vercel 导入仓库后把 Root Directory 设为 `site`，框架与构建命令会自动识别；自定义域名请同时设置 `SITE_URL`。详见 [site/README.md](site/README.md)。
+已部署在 <https://htools.haotiantzz.me>，推送 `main` 自动构建（Vercel 项目根目录设为 `site`）。详见 [site/README.md](site/README.md)。
 
 [架构](docs/design.md) · [界面设计](docs/ui-design.md) · [贡献指南](CONTRIBUTING.md) · [发布流程](RELEASING.md) · [更新记录](CHANGELOG.md)
 
