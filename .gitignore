@@ -33,3 +33,4 @@ __pycache__/
 
 # Raw local hardware records are not public release artifacts
 KeyboardGuardPOC/Evidence/
+.vercel
