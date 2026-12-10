@@ -1,6 +1,7 @@
 ---
 import { content, paths, OG_IMAGE, LINKS, type Locale } from "../i18n/content";
 import "../styles/global.css";
+import { inject } from "@vercel/analytics";
 
 interface Props {
   locale: Locale;
@@ -27,6 +28,8 @@ const jsonLd = {
   description: c.meta.description,
   offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
 };
+
+inject();
 ---
 
 <!doctype html>
